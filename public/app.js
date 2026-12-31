@@ -32,8 +32,14 @@ if(background){
     finally{busy=false;}
   }
   function schedule(){clearInterval(timer);if(playing&&!document.hidden)timer=setInterval(advance,8000);}
+  const toggle=document.querySelector('[data-bg-toggle]');
+  const label=()=>{if(!toggle)return;toggle.setAttribute('aria-pressed',String(!playing));toggle.classList.toggle('is-paused',!playing);toggle.querySelector('.sr-only').textContent=playing?'Pause background slideshow':'Play background slideshow';};
+  let userPaused=false;try{userPaused=localStorage.getItem('bg-paused')==='1';}catch{}
+  if(userPaused)playing=false;
+  toggle?.addEventListener('click',()=>{playing=!playing;userPaused=!playing;try{localStorage.setItem('bg-paused',userPaused?'1':'0');}catch{}label();schedule();});
+  label();
   document.addEventListener('visibilitychange',schedule);
-  reduced.addEventListener('change',()=>{playing=!reduced.matches;schedule();});
+  reduced.addEventListener('change',()=>{playing=!reduced.matches&&!userPaused;label();schedule();});
   schedule();
 }
 
