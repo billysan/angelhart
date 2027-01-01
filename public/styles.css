@@ -238,3 +238,9 @@ body.intro-page{overflow:hidden}
 .bg-toggle{opacity:1;background:#151014;border-color:currentColor}
 .a11y-statement,.contact-address{overflow-wrap:anywhere;min-width:0}
 :focus-visible:is(a,button,video){outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 7px #151014}
+.trailer-request{margin:12px 0 0;font-size:15px;line-height:1.6}
+.trailer-request a{display:inline-block;max-width:100%;text-decoration:underline;text-underline-offset:3px}
+.trailer-request span{display:block;color:var(--text)}
+@media (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){
+ .film-trailer:not(:hover):not(:focus-within) .trailer-request span{opacity:0}
+}
