@@ -229,3 +229,18 @@ body.intro-page{overflow:hidden}
 .a11y-updated{color:var(--muted);font-size:13px}
 .a11y-he{margin-top:30px;padding-top:20px;border-top:1px solid #f0e8ef22;display:flex;flex-direction:column;gap:12px;font-family:system-ui,sans-serif}
 .site-footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* Keep the statement reachable on the full-screen entry page. */
+.intro-page .site-footer{display:flex!important;position:fixed;inset:auto 0 0 auto;width:auto;max-width:calc(100% - 60px);padding:10px 14px;border:0}
+.intro-page .site-footer span{display:none}
+.intro-page .site-footer a{padding:8px;color:#fff;background:#151014;border-radius:4px}
+.site-footer{padding-inline:56px}
+.bg-toggle{opacity:1;background:#151014;border-color:currentColor}
+.a11y-statement,.contact-address{overflow-wrap:anywhere;min-width:0}
+:focus-visible:is(a,button,video){outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 7px #151014}
+.trailer-request{margin:12px 0 0;font-size:15px;line-height:1.6}
+.trailer-request a{display:inline-block;max-width:100%;text-decoration:underline;text-underline-offset:3px}
+.trailer-request span{display:block;color:var(--text)}
+@media (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){
+ .film-trailer:not(:hover):not(:focus-within) .trailer-request span{opacity:0}
+}
